@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Node{
+    public:
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val){
+        data=val;
+        left=right=NULL;
+    }
+};
+static int idx=-1;
+Node *buildtree(vector<int>preorder){
+    idx++;
+    if(preorder[idx]==-1) return NULL;
+    Node *root=new Node(preorder[idx]);
+    root->left=buildtree(preorder);
+    root->right=buildtree(preorder);
+    return root;
+}
+void Preorder(Node* root){
+    if(root==NULL){
+        return;
+    }
+    cout<<root->data<<" ";
+    Preorder(root->left);
+    Preorder(root->right);
+}
+int main()
+{
+    int n; cin>>n;
+    vector<int>preorder(n);
+    for(int i=0; i<n; i++){
+        cin>>preorder[i];
+    }
+    Node * root=buildtree(preorder);
+    Preorder(root);
+    cout<<endl;
+    return 0;
+}
