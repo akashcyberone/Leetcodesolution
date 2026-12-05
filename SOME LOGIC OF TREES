@@ -1,0 +1,60 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Node{
+    public:
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val){
+        data=val;
+        left=right=NULL;
+    }
+};
+static int idx=-1;
+Node* buildtree(vector<int>preorder){
+    idx++;
+    if(preorder[idx]==-1){
+        return NULL;
+    }
+    Node* root=new Node(preorder[idx]);
+    root->left=buildtree(preorder);
+    root->right=buildtree(preorder);
+    return root;
+}
+int height(Node* root){   // HEIGHT OF TREE 
+    if(root==NULL) return 0;
+    int leftheight=height(root->left);
+    int rightheight=height(root->right);
+    return max(leftheight,rightheight)+1;
+}
+int count(Node* root){   // COUNT ALL NODES IN A TREE
+    if(root==NULL){
+        return 0;
+    }
+    int leftc=count(root->left);
+    int rightc=count(root->right);
+    return leftc+rightc+1;
+}
+int Sum(Node* root){ // SUM OF ELEMENT OF TREE
+    if(root==NULL){
+        return 0;
+    }
+    int leftc=Sum(root->left);
+    int rightc=Sum(root->right);
+    return leftc+rightc+root->data;
+}
+int main()
+{
+    int n;
+    cin>>n;
+    vector<int>pre(n);
+    for(int i=0; i<n; i++) cin>>pre[i];
+    
+    Node * root=buildtree(pre);
+    cout<<height(root)<<endl;
+    cout<<"Count : "<<count(root);
+    cout<<"Sum : "<<Sum(root);
+
+    return 0;
+}
